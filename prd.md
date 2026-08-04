@@ -8,7 +8,10 @@ A single-page web app that turns a printed left-handed guitar chord chart into a
 
 - 12 roots, spelled as on the source chart: `Ab, A, Bb, B, C, Db, D, Eb, E, F, F#, G`.
 - 12 types: `major, minor, 6, 7, 9, m6, m7, maj7, dim, m7b5 (half-diminished), aug, sus4`.
-- 144 chords total. The source poster shows 132 (11 types — it has no half-diminished column); half-diminished is added because it appears in the requested type list. `[NEED: confirm 144 vs dropping a type to stay at 132]`
+- **144 chords total** (12 × 12). The source poster shows 132 because it has no half-diminished column — a print space constraint, not a musical one. Half-diminished is included; it is the ii chord of every minor key.
+- `dim` is the diminished **triad** (R, ♭3, ♭5), not dim7. Full diminished 7th is out of scope.
+- Chord formulas, as intervals from the root: `major` = R,3,5 · `minor` = R,♭3,5 · `6` = R,3,5,6 · `7` = R,3,5,♭7 · `9` = R,3,5,♭7,9 · `m6` = R,♭3,5,6 · `m7` = R,♭3,5,♭7 · `maj7` = R,3,5,7 · `dim` = R,♭3,♭5 · `m7b5` = R,♭3,♭5,♭7 · `aug` = R,3,♯5 · `sus4` = R,4,5.
+- Voicings may omit the 5th (and, in 9 chords, the root) where the shape requires it — standard guitar practice. The formula test asserts that every sounded pitch class belongs to the chord, and that the 3rd (or 4th, for sus4) and any 7th/6th are present.
 - Stored in a single `src/data/chords.json`, hand-authored from standard voicings — not scraped, not generated at runtime.
 - One canonical voicing per chord. Each entry: root, type, six fret values (`0` = open, `x` = muted, integer = fret), six finger values (`0`–`4`), and `baseFret` (default `1`).
 - Voicings are first position unless the shape requires otherwise; non-first-position chords carry their real `baseFret`.
@@ -59,7 +62,9 @@ A single-page web app that turns a printed left-handed guitar chord chart into a
 - The user picks the type from 12 buttons. A replay button re-plays the same chord.
 - On answer: correct/incorrect is shown, the diagram is revealed, and a running score (correct / attempted) updates.
 - Score is session-only — not persisted.
-- `[NEED: confirm whether difficulty levels are wanted, e.g. restricting the guess pool to triads]`
+- Two difficulty levels, because 12 types is too wide a guess pool cold:
+  - **Basic** (default) — guess pool of 5: `major, minor, 7, maj7, m7`.
+  - **All** — the full 12 types.
 
 ## Behaviour
 
