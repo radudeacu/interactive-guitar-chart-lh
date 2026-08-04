@@ -15,6 +15,7 @@ A client-side SPA presenting 144 guitar chord diagrams (12 roots × 12 types), r
 ## Architecture Preferences
 
 - `src/data/chords.json` is the single source of truth for voicings, typed by `src/types/chord.ts`. Never hard-code chord shapes in components.
+- That JSON is produced by `scripts/generate-chords.mjs`, an authoring tool that transposes 24 hand-authored shapes (plus open-position overrides) across the twelve roots. Edit the generator and re-run it; do not hand-patch the JSON, or the next run will silently overwrite the fix.
 - Three isolated layers: **data** (chord definitions + music theory helpers), **audio** (synthesis engine, framework-agnostic, no React imports), **ui** (React components). The audio engine must be usable and testable without rendering anything.
 - One `AudioContext` for the app lifetime, created lazily on first user gesture.
 - Diagram rendering is a pure function of chord data + handedness. Handedness is a render-time string-order flip, never a second dataset.

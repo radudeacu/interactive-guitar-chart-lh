@@ -1,0 +1,15 @@
+/*
+ * The grid scrolls sideways rather than reflowing: a chord diagram that has
+ * been squeezed narrower than its strings is useless.
+ */
+.scroller {
+  overflow-x: auto;
+  padding: 8px 12px 24px;
+}
+
+.grid {
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  margin: 0 auto;
+}

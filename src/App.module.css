@@ -1,0 +1,35 @@
+.app {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.header {
+  padding: 18px 12px 12px;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+  color: var(--muted-text);
+}
+
+.notice {
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--danger-soft);
+  color: var(--text);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.main {
+  display: block;
+}

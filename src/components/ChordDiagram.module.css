@@ -1,0 +1,57 @@
+.svg {
+  display: block;
+  overflow: visible;
+}
+
+.string,
+.fret {
+  stroke: var(--diagram-line);
+  stroke-width: 1;
+}
+
+.nut {
+  stroke: var(--diagram-line);
+  stroke-width: 3.5;
+  stroke-linecap: butt;
+}
+
+.dot {
+  fill: var(--diagram-dot);
+}
+
+.rootDot {
+  fill: var(--diagram-root);
+}
+
+.barre {
+  fill: var(--diagram-dot);
+}
+
+.marker {
+  fill: var(--diagram-line);
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.baseFret {
+  fill: var(--diagram-text);
+  text-anchor: end;
+  dominant-baseline: middle;
+}
+
+.finger {
+  fill: var(--diagram-dot-text);
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-weight: 700;
+}
+
+.noteName {
+  fill: var(--diagram-text);
+  text-anchor: middle;
+}
+
+.rootNoteName {
+  fill: var(--diagram-root);
+  font-weight: 700;
+}
